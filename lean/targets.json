@@ -24,6 +24,30 @@
           "value": "该猜想刻画题设阿廷商环族中，一般线性型取同次幂后弱 Lefschetz 性质何时失效。它要求判定在指定的各个奇数变量数下，是否存在一次元使得其乘法映射在所有分次中均有极大秩。"
         }
       },
+      "review": {
+        "boundary_cases": "Power one on spanning tuples gives the ground field, with maximal rank in every degree. The parameter three enters the assertion at power three. The parameter four is the first value in the equivalence branch. Negative degrees give no failure witness.",
+        "correspondence": {
+          "conclusion": "For odd variable counts of at least nine, failure holds exactly when the common power exceeds one. The separate seven-variable cubic assertion requires failure.",
+          "correspondence": "The domain restriction is the union of the two parameter regimes stated in the source. An open condition selected after the field and integer parameters quantifies over all its coefficient tuples.",
+          "definitions": "The target uses homogeneous powers in a standard graded multivariate polynomial ring, forms the quotient by their ideal, and tests injectivity and surjectivity on its homogeneous pieces.",
+          "hypotheses": "The field has characteristic zero, the power is positive, and the number of forms exceeds the number of variables by one. Generality is imposed on the entire coefficient tuple.",
+          "reviewer": "site-review-ygoq27HGQO43kudiS42cce6o3WYV8DDvgM7duyDZORI",
+          "scope": "The frozen target includes the original cubic subcase reported as proved and the general equivalence. The separate coefficient sign and monotonicity statements have their own source locations.",
+          "source_statement": "The fixed 2020 preprint reproduces Conjecture Six dot Six as Conjecture One dot One on its second page. Both branches of that statement and the introduction's definition of failure are represented."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and builds the forms, ideal, graded pieces and rank predicate directly. The source comparison uses the fixed preprint’s introduction and its bibliography.",
+        "domains": "The variable index has twice the dimension parameter plus one elements and the generator index has twice that parameter plus two. The coefficients range over the given field and component degrees are natural numbers.",
+        "evidence": {
+          "audit_sha256": "034b2f397eae178f61422f52a0afa1273bc59d8a89be1b227bf9cefa0ed78de1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a7a9196e1120f461e2557d506cdf9dc123e0c35cf5eac9d07c9252b31f2b46ed"
+        },
+        "nonvacuity": "Characteristic zero makes the field infinite, so a nonzero polynomial on the coefficient space has a point of nonvanishing over the field. The full rank condition on the forms also contains a nonempty principal open subset.",
+        "preparer": "site-publication-44c3909769b84f4fa15053c951cad74a0ee3c0df",
+        "reviewer": "site-review-ygoq27HGQO43kudiS42cce6o3WYV8DDvgM7duyDZORI",
+        "source_sha256": "448af57bf2d4613b469b10a47ba069af0eb592807d3d933988b891346239bf0e",
+        "target_digest": "9f5f749314c307624e72aad4ac1abfb802801ac0048ca755c7e3b33179f775a9"
+      },
       "source": {
         "authors": [
           "Juan C. Migliore",
@@ -36,7 +60,7 @@
         "revision": "44c3909769b84f4fa15053c951cad74a0ee3c0df",
         "sha256": "448af57bf2d4613b469b10a47ba069af0eb592807d3d933988b891346239bf0e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9f5f749314c307624e72aad4ac1abfb802801ac0048ca755c7e3b33179f775a9"
     }
   }
