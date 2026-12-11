@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural dimension parameter permits zero syntactically. The later branch restriction assigns conclusions only in the two regimes named in the source.",
+      "clause": "field-and-integer-parameters",
+      "conclusion": "These parameters govern both conclusions of the conjecture, with the first branch giving an equivalence and the second giving the cubic case.",
+      "definitions": "CharZero supplies characteristic zero and the natural number parameters count the variables and specify the uniform exponent.",
+      "dependencies": "The definitions of characteristic zero and of the natural numbers are standard Mathlib imports, with no additional field-closure hypothesis.",
+      "hypotheses": "The hypothesis that one is at most the exponent is precisely positivity for a natural number. The field hypothesis is carried by the Field instance.",
+      "nonvacuity": "Characteristic zero admits fields such as the rational numbers, and the two regimes contain positive powers, including the explicit cubic case.",
+      "quantifiers": "The target ranges over each field and then over the two natural number parameters before choosing the open set of coefficient tuples.",
+      "scope_and_credit": "The opening of Conjecture One dot One fixes this setting and explicitly attributes the conjecture to Migliore, Miró-Roig and Nagel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension parameter three yields seven variables and eight generators. Dimension parameter four yields nine variables and ten generators. Power one leaves the forms themselves as generators.",
+      "clause": "uniform-powers-quotient",
+      "conclusion": "The ring and ideal in the displayed quotient coincide with the Lean objects on which the Artinian and weak Lefschetz conditions are imposed.",
+      "definitions": "The coordinate sum defines a homogeneous linear form. The ideal spans the image of the uniform powers of these forms and the algebra is the quotient by that ideal.",
+      "dependencies": "The finite sum uses polynomial constants and variable monomials. Set range and ideal span furnish the same generated ideal as the source display.",
+      "hypotheses": "The dimensions of the two finite index types differ by one. Each form is raised to the same positive power, as in the source ideal.",
+      "nonvacuity": "A tuple can contain the coordinate variables among its entries, so full rank is possible before requiring the conjecture on an open subset.",
+      "quantifiers": "Once the field and parameters are fixed, each admissible coefficient tuple specifies a linear form at every index in the generator type.",
+      "scope_and_credit": "This is the almost complete intersection family in Conjecture One dot One of the fixed preprint, reproducing the 2012 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At power one the quotient by spanning linear forms is the field concentrated in degree zero. At higher powers the same spanning condition still ensures finite dimension.",
+      "clause": "genericity-and-artinian-quotient",
+      "conclusion": "A spanning family contains a basis of linear forms. Modding out by the powers of this basis gives a finite dimensional algebra, and the additional generator gives a quotient of that algebra.",
+      "definitions": "The value of a nonzero polynomial on all coefficient entries defines a principal Zariski open subset. The Artinian condition is imposed on the resulting quotient ring.",
+      "dependencies": "The coefficient-space evaluation is ordinary multivariate polynomial evaluation. Principal opens form a basis, and two nonempty principal opens intersect over this infinite field.",
+      "hypotheses": "The source assumes general linear forms and an Artinian ideal. A nonvanishing maximal minor enforces spanning, which can be incorporated into the chosen open condition.",
+      "nonvacuity": "Affine coefficient space over an infinite field has a nonvanishing point for every nonzero polynomial. The determinant of a fixed maximal minor is a nonzero polynomial on this space.",
+      "quantifiers": "An open condition is chosen anew for each eligible field and parameter pair. Every field-valued tuple on which that condition is nonzero satisfies the conclusion.",
+      "scope_and_credit": "The open condition expresses the source’s generality convention without fixing any particular tuple or imposing an extra assumption on the ground field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiplication out of a zero source is injective, and multiplication into a zero target is surjective. In particular, negative degrees cannot supply the common failure degree.",
+      "clause": "graded-maps-and-failure",
+      "conclusion": "The negated disjunction requires simultaneous failure of injectivity and surjectivity in the same degree. The predicates restrict the domain and the intended codomain to the adjacent graded pieces.",
+      "definitions": "A graded piece consists of quotient classes with a homogeneous representative of the given total degree. Multiplication by a degree-one class maps each piece to its successor.",
+      "dependencies": "The target expresses restricted injectivity by Set.InjOn and surjectivity onto the next piece by Set.SurjOn. Homogeneity gives the required codomain containment.",
+      "hypotheses": "The defining ideal is homogeneous because its generators are homogeneous powers. Its Artinian quotient has finite dimensional pieces and finitely many nonzero degrees.",
+      "nonvacuity": "Maximal rank in each degree is an open condition on the linear form, expressed by minors. Finite intersection over the relevant degrees over the infinite field explains why the two formulations of failure agree.",
+      "quantifiers": "The property uses a single degree-one element for all degrees. The source expresses failure by one degree at which every degree-one choice fails, and Lean preserves this order.",
+      "scope_and_credit": "The definition of weak Lefschetz and the common-degree failure convention are stated together on the first page of the fixed Miró-Roig and Tran preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The parameter four is included. At power one a spanning tuple yields a field, for which every adjacent multiplication map has maximal rank.",
+      "clause": "equivalence-at-nine-or-more-odd-variables",
+      "conclusion": "The biconditional asserts failure for every power greater than one and asserts the weak Lefschetz property when the power equals one.",
+      "definitions": "Failure here refers to the same common-degree failure of rank on the quotient’s graded multiplication maps.",
+      "dependencies": "The branch uses the Artinian quotient and the common failure predicate defined just above the conclusions in Lean.",
+      "hypotheses": "The premise on the dimension parameter gives at least nine variables of odd count. The exponent is already restricted to positive integers.",
+      "nonvacuity": "For each permitted pair the coefficient open set is nonempty. There are parameters in this branch both at power one and at higher powers.",
+      "quantifiers": "For every field and each eligible parameter and power, every coefficient tuple in the chosen open set satisfies this equivalence when the dimension parameter is at least four.",
+      "scope_and_credit": "This is the first conclusion of the original conjecture as quoted. The ranges established in the 2020 preprint and its Proposition Three dot Twelve cover portions of this conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This clause concerns the cubic case in seven variables. The source makes no assertion here for a different exponent at the same variable count.",
+      "clause": "seven-variable-cubic-case",
+      "conclusion": "The branch asserts failure of weak Lefschetz at this pair of parameters. The target carries the Artinian property through the common outer conjunct.",
+      "definitions": "The finite index definitions then describe seven variables and eight linear forms, and the ideal is generated by their cubes.",
+      "dependencies": "The clause uses the same graded multiplication model as the first branch. It is a conjunct of the target, with no literature result imported into Lean.",
+      "hypotheses": "This branch uses the separate pair of equalities on the dimension parameter and power. Both equalities are required before the failure conclusion applies.",
+      "nonvacuity": "This parameter pair satisfies the outer disjunction and the positivity premise, and the infinite field ensures the chosen coefficient open set contains tuples.",
+      "quantifiers": "For every characteristic-zero field and each tuple in the corresponding open set, the branch applies when the dimension parameter and the exponent are both three.",
+      "scope_and_credit": "The historical conjecture includes this case. The fixed preprint cites the earlier argument, its correction, and Ilardi and Vallès’s proof in the discussion immediately after the conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a7a9196e1120f461e2557d506cdf9dc123e0c35cf5eac9d07c9252b31f2b46ed",
+  "repository": "lean4human/L4H-20261211-231735-3561-WeakLefschetzPropertyForUniformPowersOfGeneralLinearForms",
+  "reviewer_operation": "site-review-ygoq27HGQO43kudiS42cce6o3WYV8DDvgM7duyDZORI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction defines weak Lefschetz and its failure. The fixed preprint then reproduces the characteristic-zero conjecture with one additional general linear form, common positive power, the equivalence beginning with nine variables, and the seven-variable cubic case. The frozen definitions and conclusions cover those predicates and both parameter regimes. The paper’s Proposition Three dot Twelve gives an eventual consequence of a separate strict sign assertion for each fixed dimension parameter. Its later partial results and the distinct numerical suggestions are recorded as context. The 2012 attribution is supported by the explicit citation to Conjecture Six dot Six and reference eleven in the coauthor’s fixed 2020 text.",
+  "source_digest": "448af57bf2d4613b469b10a47ba069af0eb592807d3d933988b891346239bf0e",
+  "target_id": "proposition"
+}
