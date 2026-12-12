@@ -24,6 +24,30 @@
           "value": "该猜想刻画题设阿廷商环族中，一般线性型取同次幂后弱 Lefschetz 性质何时失效。它要求判定在指定的各个奇数变量数下，是否存在一次元使得其乘法映射在所有分次中均有极大秩。"
         }
       },
+      "review": {
+        "boundary_cases": "The equivalence begins at parameter four and includes power one, for which spanning forms give the ground field and maximal rank. Parameter three enters at power three. A negative degree has a zero source component and cannot witness failure.",
+        "correspondence": {
+          "conclusion": "For an odd number of variables at least nine, failure of the weak Lefschetz property is equivalent to the common power being greater than one. The separate seven-variable cubic assertion also requires failure.",
+          "correspondence": "The two branches delimit the integer parameters. For each permitted parameter choice, a nonzero coefficient polynomial defines a principal open set on which the assertion holds for every tuple.",
+          "definitions": "The target builds the standard graded polynomial ring, the ideal of uniform powers, the quotient and its homogeneous components. It tests injectivity and surjectivity of multiplication by a degree-one class between consecutive components.",
+          "hypotheses": "The field has characteristic zero, the common power is a positive integer, and the number of linear forms is one greater than the number of variables. The assertion is evaluated on a nonempty open set of their entire coefficient tuples.",
+          "reviewer": "site-review-EGUYSxQ4RCxSsIRGgbqJ8P-09RbE8ZPBO1wmXNQQnDw",
+          "scope": "The source registration is for the historical conjecture with its cubic clause. The independently posed sign and monotonicity assertions in the later preprint have their own source locations and permanent topics.",
+          "source_statement": "The second page of the fixed preprint by Miró-Roig and Tran expressly reproduces Conjecture Six dot Six of Migliore, Miró-Roig and Nagel. The frozen statement covers both branches of that reproduction and uses the failure definition from the introduction."
+        },
+        "dependencies": "The Lean target imports Mathlib. The frozen file gives the forms, ideal, graded components and rank condition explicitly. The source and credit comparison uses the exact fixed preprint, its introduction and its bibliography.",
+        "domains": "The variable set has twice the parameter plus one elements and the generating tuple has twice the parameter plus two entries. Coefficients are in the quantified field. Homogeneous component degrees are nonnegative integers.",
+        "evidence": {
+          "audit_sha256": "cca8b7e99f72a6f4c3a84a5ec791b81a3ac8ad59dd883dea8ef9881097844ff7",
+          "owner_pull_request": 2,
+          "proposal_sha256": "e3b582fa894023a8a10635dff72db361b7f5293676f32660efe83c3e71d6954a"
+        },
+        "nonvacuity": "Characteristic zero makes the coefficient field infinite, so a nonzero polynomial in finitely many coefficient variables takes a nonzero value. The open set of spanning tuples contains a nonempty principal open defined by a full-size coefficient minor.",
+        "preparer": "site-publication-15ee1e49cb5a974fc6476b21bb8dcaf7eea32c56",
+        "reviewer": "site-review-EGUYSxQ4RCxSsIRGgbqJ8P-09RbE8ZPBO1wmXNQQnDw",
+        "source_sha256": "cef52b40becbe9fb1c4288cd4d00b0611d8625f6cd4f0680bfe21df5f8c05ef6",
+        "target_digest": "44805b456ef99b25c679d5661c59096b71e586f2a2a9b873a3818e84f0604273"
+      },
       "source": {
         "authors": [
           "Juan C. Migliore",
@@ -36,7 +60,7 @@
         "revision": "15ee1e49cb5a974fc6476b21bb8dcaf7eea32c56",
         "sha256": "cef52b40becbe9fb1c4288cd4d00b0611d8625f6cd4f0680bfe21df5f8c05ef6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "44805b456ef99b25c679d5661c59096b71e586f2a2a9b873a3818e84f0604273"
     }
   }
