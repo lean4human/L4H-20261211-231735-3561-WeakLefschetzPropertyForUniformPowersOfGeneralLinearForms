@@ -27,6 +27,29 @@ The weak Lefschetz property means there exists \(\ell\in A_1\) such that for eve
 \]
 is injective or surjective. The source expresses failure by the existence of a degree \(j\ge 0\) at which \(\mu_{\ell,j}\) is neither injective nor surjective for every \(\ell\in A_1\).
 
+## Source attribution
+
+Authors: Juan C. Migliore, Rosa M. Miró-Roig, Uwe Nagel
+
+Location: Conjecture Six dot Six of Migliore, Miró-Roig and Nagel, reproduced as Conjecture One dot One in Section One, page two, of Miró-Roig and Tran.
+
+Migliore, Miró-Roig and Nagel proposed the conjecture. Miró-Roig and Tran recorded previously established cases and proved further ranges. The introduction credits the work of Di Gennaro, Ilardi and Vallès and the subsequent proof by Ilardi and Vallès for the seven-variable cubic case. It also credits Miró-Roig for the quadratic case and Nagel and Trok for a range of sufficiently many variables and sufficiently high powers.
+
+Previous manuscript commit: `44c3909769b84f4fa15053c951cad74a0ee3c0df`
+
+## 中文题面
+
+设 \(K\) 为任意特征零域，\(n\) 为非负整数，\(d\) 为正整数。在标准分次多项式环 \(R=K[x_0,\ldots,x_{2n}]\) 中，取 \(2n+2\) 个一般线性型 \(L_0,\ldots,L_{2n+1}\)，并令
+\[
+ I=(L_0^d,\ldots,L_{2n+1}^d),\qquad A=R/I.
+\]
+原猜想包含以下两条断言。
+
+1. 若 \(n\ge 4\)，则分次阿廷代数 \(A\) 不具有弱 Lefschetz 性质，当且仅当 \(d>1\)。
+2. 若 \(n=3\) 且 \(d=3\)，则 \(A\) 不具有弱 Lefschetz 性质。
+
+第二条是历史猜想的一部分。Miró-Roig 与 Tran 在引言中记载了这一情形的证明。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
