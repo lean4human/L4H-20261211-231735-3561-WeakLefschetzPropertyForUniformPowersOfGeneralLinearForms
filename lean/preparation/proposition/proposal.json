@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(K\\) be any field of characteristic zero, \\(n\\) a nonnegative integer, and \\(d\\) a positive integer.",
+      "id": "field-and-integer-parameters",
+      "lean_fragment": "  ∀ (K : Type*) [Field K] [CharZero K], ∀ (n d : ℕ), 1 ≤ d →\n    (4 ≤ n ∨ (n = 3 ∧ d = 3)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the standard graded polynomial ring \\(R=K[x_0,\\ldots,x_{2n}]\\), choose \\(2n+2\\) general linear forms \\(L_0,\\ldots,L_{2n+1}\\). Set\n\\[\n I=(L_0^d,\\ldots,L_{2n+1}^d),\\qquad A=R/I.\n\\]",
+      "id": "uniform-powers-quotient",
+      "lean_fragment": "    let Variables := Fin (2 * n + 1)\n    let Generators := Fin (2 * n + 2)\n    let R := MvPolynomial Variables K\n    let linearForm (coefficients : Variables → K) : R :=\n      Finset.sum Finset.univ\n        (fun i : Variables => (MvPolynomial.C (coefficients i) : R) * MvPolynomial.X (R := K) i)\n    ∃ openCondition : MvPolynomial (Generators × Variables) K,\n      openCondition ≠ 0 ∧\n        ∀ coefficients : Generators → Variables → K,\n          MvPolynomial.eval (fun index : Generators × Variables =>\n            coefficients index.1 index.2) openCondition ≠ 0 →\n          let I : Ideal R :=\n            Ideal.span (Set.range (fun i : Generators => (linearForm (coefficients i)) ^ d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each choice of field and integer parameters, “general” means that the assertion holds for every tuple in some nonempty Zariski-open subset of the affine space of coefficient tuples. The forms can be taken to span \\(R_1\\), so \\(A\\) is Artinian.",
+      "id": "genericity-and-artinian-quotient",
+      "lean_fragment": "    ∃ openCondition : MvPolynomial (Generators × Variables) K,\n      openCondition ≠ 0 ∧\n        ∀ coefficients : Generators → Variables → K,\n          MvPolynomial.eval (fun index : Generators × Variables =>\n            coefficients index.1 index.2) openCondition ≠ 0 →\n          let I : Ideal R :=\n            Ideal.span (Set.range (fun i : Generators => (linearForm (coefficients i)) ^ d))\n          let gradedPiece (degree : ℕ) : Set (R ⧸ I) :=\n            {a | ∃ p : R,\n              (∀ exponent ∈ MvPolynomial.support p,\n                Finset.sum Finset.univ (fun i : Variables => exponent i) = degree) ∧\n              Ideal.Quotient.mk I p = a}\n          let failsWeakLefschetz : Prop :=\n            ∃ degree : ℕ, ∀ lefschetz ∈ gradedPiece 1,\n              let multiply (a : R ⧸ I) := lefschetz * a\n              ¬ (Set.InjOn multiply (gradedPiece degree) ∨\n                Set.SurjOn multiply (gradedPiece degree) (gradedPiece (degree + 1)))\n          IsArtinianRing (R ⧸ I) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write \\(A_j\\) for its homogeneous component of degree \\(j\\).\n\nThe weak Lefschetz property means there exists \\(\\ell\\in A_1\\) such that for every \\(j\\ge 0\\) the multiplication map\n\\[\n \\mu_{\\ell,j}\\colon A_j\\longrightarrow A_{j+1},\\qquad a\\longmapsto \\ell a\n\\]\nis injective or surjective. The source expresses failure by the existence of a degree \\(j\\ge 0\\) at which \\(\\mu_{\\ell,j}\\) is neither injective nor surjective for every \\(\\ell\\in A_1\\).",
+      "id": "graded-maps-and-failure",
+      "lean_fragment": "          let gradedPiece (degree : ℕ) : Set (R ⧸ I) :=\n            {a | ∃ p : R,\n              (∀ exponent ∈ MvPolynomial.support p,\n                Finset.sum Finset.univ (fun i : Variables => exponent i) = degree) ∧\n              Ideal.Quotient.mk I p = a}\n          let failsWeakLefschetz : Prop :=\n            ∃ degree : ℕ, ∀ lefschetz ∈ gradedPiece 1,\n              let multiply (a : R ⧸ I) := lefschetz * a\n              ¬ (Set.InjOn multiply (gradedPiece degree) ∨\n                Set.SurjOn multiply (gradedPiece degree) (gradedPiece (degree + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If \\(n\\ge 4\\), the graded Artinian algebra \\(A\\) fails to have the weak Lefschetz property if and only if \\(d>1\\).",
+      "id": "equivalence-at-nine-or-more-odd-variables",
+      "lean_fragment": "          IsArtinianRing (R ⧸ I) ∧\n            (4 ≤ n → (failsWeakLefschetz ↔ 1 < d)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If \\(n=3\\) and \\(d=3\\), \\(A\\) fails to have the weak Lefschetz property.",
+      "id": "seven-variable-cubic-case",
+      "lean_fragment": "            (n = 3 → d = 3 → failsWeakLefschetz)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1411c3103baad20e9a1e2bab817e88d8115a8dbb",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement records the equivalence for odd numbers of variables starting at nine and the historical seven-variable cubic assertion. Genericity is specified on the space of all coefficients. Failure is recorded by one witnessing degree that works for all degree-one multipliers.",
+      "credit": "Juan C. Migliore, Rosa M. Miró-Roig and Uwe Nagel posed the conjecture. Miró-Roig and Quang Hoa Tran reproduce it and prove partial ranges. The introduction credits Miró-Roig for the quadratic case, Nagel and Trok for a large-parameter range, and Ilardi and Vallès for the seven-variable cubic proof following the earlier work with Di Gennaro.",
+      "motivation": "The weak Lefschetz property relates adjacent homogeneous pieces by a single linear multiplier. The conjecture asks when taking a common positive power of general linear forms prevents that multiplier from achieving maximal rank in every degree.",
+      "statement": "Let \\(K\\) be any field of characteristic zero, \\(n\\) a nonnegative integer, and \\(d\\) a positive integer. In the standard graded polynomial ring \\(R=K[x_0,\\ldots,x_{2n}]\\), choose \\(2n+2\\) general linear forms \\(L_0,\\ldots,L_{2n+1}\\). Set\n\\[\n I=(L_0^d,\\ldots,L_{2n+1}^d),\\qquad A=R/I.\n\\]\nThen the conjecture asserts both of the following.\n\n1. If \\(n\\ge 4\\), the graded Artinian algebra \\(A\\) fails to have the weak Lefschetz property if and only if \\(d>1\\).\n2. If \\(n=3\\) and \\(d=3\\), \\(A\\) fails to have the weak Lefschetz property.\n\nThe second assertion is part of the historical conjecture. Miró-Roig and Tran record its proof in their introduction.",
+      "title": "Weak Lefschetz Property for Uniform Powers of General Linear Forms"
+    },
+    "zh": {
+      "contribution": "形式化保留从九个变量起的奇数变量情形的双向判据，以及原猜想的七变量三次幂断言。一般性以整组系数的开条件表示，失效由一个对所有一次乘子都适用的次数见证。",
+      "credit": "原猜想由 Juan C. Migliore、Rosa M. Miró-Roig 与 Uwe Nagel 提出。Miró-Roig 与 Quang Hoa Tran 转引原猜想并证明部分范围。引言记载 Miró-Roig 的二次幂结果、Nagel 与 Trok 的大参数结果，以及 Ilardi 与 Vallès 在先前与 Di Gennaro 合作的基础上给出的七变量三次幂证明。",
+      "motivation": "弱 Lefschetz 性质用同一个一次元的乘法联系相邻的齐次分量。原猜想要求判定，对一般线性型取同一正整数次幂后，什么时候无法找到一个在所有次数上都使乘法达到极大秩的一次元。",
+      "statement": "设 \\(K\\) 为任意特征零域，\\(n\\) 为非负整数，\\(d\\) 为正整数。在标准分次多项式环 \\(R=K[x_0,\\ldots,x_{2n}]\\) 中，取 \\(2n+2\\) 个一般线性型 \\(L_0,\\ldots,L_{2n+1}\\)，并令\n\\[\n I=(L_0^d,\\ldots,L_{2n+1}^d),\\qquad A=R/I.\n\\]\n原猜想包含以下两条断言。\n\n1. 若 \\(n\\ge 4\\)，则分次阿廷代数 \\(A\\) 不具有弱 Lefschetz 性质，当且仅当 \\(d>1\\)。\n2. 若 \\(n=3\\) 且 \\(d=3\\)，则 \\(A\\) 不具有弱 Lefschetz 性质。\n\n第二条是历史猜想的一部分。Miró-Roig 与 Tran 在引言中记载了这一情形的证明。",
+      "title": "一般线性型同次幂商环的弱 Lefschetz 性质猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-231735-3561-WeakLefschetzPropertyForUniformPowersOfGeneralLinearForms",
+  "review_scope": {
+    "boundary_cases": "The equivalence begins at parameter four and includes power one, for which spanning forms give the ground field and maximal rank. Parameter three enters at power three. A negative degree has a zero source component and cannot witness failure.",
+    "correspondence": {
+      "conclusion": "For an odd number of variables at least nine, failure of the weak Lefschetz property is equivalent to the common power being greater than one. The separate seven-variable cubic assertion also requires failure.",
+      "correspondence": "The two branches delimit the integer parameters. For each permitted parameter choice, a nonzero coefficient polynomial defines a principal open set on which the assertion holds for every tuple.",
+      "definitions": "The target builds the standard graded polynomial ring, the ideal of uniform powers, the quotient and its homogeneous components. It tests injectivity and surjectivity of multiplication by a degree-one class between consecutive components.",
+      "hypotheses": "The field has characteristic zero, the common power is a positive integer, and the number of linear forms is one greater than the number of variables. The assertion is evaluated on a nonempty open set of their entire coefficient tuples.",
+      "reviewer": "site-review-ADFQGV77Ql_W1vbwLM_qFVIb_0haaNnFSE5RlRaSv-E",
+      "scope": "The source registration is for the historical conjecture with its cubic clause. The independently posed sign and monotonicity assertions in the later preprint have their own source locations and permanent topics.",
+      "source_statement": "The second page of the fixed preprint by Miró-Roig and Tran expressly reproduces Conjecture Six dot Six of Migliore, Miró-Roig and Nagel. The frozen statement covers both branches of that reproduction and uses the failure definition from the introduction."
+    },
+    "dependencies": "The target imports Mathlib and defines the forms, quotient, homogeneous pieces and rank condition directly. The fixed preprint supplies the original attribution and the two clauses. The related strict-sign theorem is a separate result.",
+    "domains": "The variable set has twice the parameter plus one elements and the generating tuple has twice the parameter plus two entries. Coefficients are in the quantified field. Homogeneous component degrees are nonnegative integers.",
+    "nonvacuity": "Characteristic zero makes the coefficient field infinite, so a nonzero polynomial in finitely many coefficient variables takes a nonzero value. The open set of spanning tuples contains a nonempty principal open defined by a full-size coefficient minor.",
+    "preparer": "site-publication-1411c3103baad20e9a1e2bab817e88d8115a8dbb",
+    "reviewer": "site-review-ADFQGV77Ql_W1vbwLM_qFVIb_0haaNnFSE5RlRaSv-E",
+    "source_sha256": "a190baf1c621460c70c1a63232654f63649c5ad44d8a8cb6ef5ba6cfb47e9d59",
+    "target_digest": "9f2db27d1ab25626628679be6090677ef27734146a7664c7a63c2a16201d722f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Juan C. Migliore",
+      "Rosa M. Miró-Roig",
+      "Uwe Nagel"
+    ],
+    "locator": "Conjecture Six dot Six of Migliore, Miró-Roig and Nagel, reproduced as Conjecture One dot One in Section One, page two, of Miró-Roig and Tran.",
+    "path": "README.md",
+    "prior_credit": "Migliore, Miró-Roig and Nagel proposed the conjecture. Miró-Roig and Tran recorded previously established cases and proved further ranges. The introduction credits the work of Di Gennaro, Ilardi and Vallès and the subsequent proof by Ilardi and Vallès for the seven-variable cubic case. It also credits Miró-Roig for the quadratic case and Nagel and Trok for a range of sufficiently many variables and sufficiently high powers.",
+    "revision": "1411c3103baad20e9a1e2bab817e88d8115a8dbb",
+    "sha256": "a190baf1c621460c70c1a63232654f63649c5ad44d8a8cb6ef5ba6cfb47e9d59"
+  },
+  "source_digest": "a190baf1c621460c70c1a63232654f63649c5ad44d8a8cb6ef5ba6cfb47e9d59",
+  "sources": {
+    "README.md": {
+      "sha256": "a190baf1c621460c70c1a63232654f63649c5ad44d8a8cb6ef5ba6cfb47e9d59"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type*) [Field K] [CharZero K], ∀ (n d : ℕ), 1 ≤ d →\n    (4 ≤ n ∨ (n = 3 ∧ d = 3)) →\n    let Variables := Fin (2 * n + 1)\n    let Generators := Fin (2 * n + 2)\n    let R := MvPolynomial Variables K\n    let linearForm (coefficients : Variables → K) : R :=\n      Finset.sum Finset.univ\n        (fun i : Variables => (MvPolynomial.C (coefficients i) : R) * MvPolynomial.X (R := K) i)\n    ∃ openCondition : MvPolynomial (Generators × Variables) K,\n      openCondition ≠ 0 ∧\n        ∀ coefficients : Generators → Variables → K,\n          MvPolynomial.eval (fun index : Generators × Variables =>\n            coefficients index.1 index.2) openCondition ≠ 0 →\n          let I : Ideal R :=\n            Ideal.span (Set.range (fun i : Generators => (linearForm (coefficients i)) ^ d))\n          let gradedPiece (degree : ℕ) : Set (R ⧸ I) :=\n            {a | ∃ p : R,\n              (∀ exponent ∈ MvPolynomial.support p,\n                Finset.sum Finset.univ (fun i : Variables => exponent i) = degree) ∧\n              Ideal.Quotient.mk I p = a}\n          let failsWeakLefschetz : Prop :=\n            ∃ degree : ℕ, ∀ lefschetz ∈ gradedPiece 1,\n              let multiply (a : R ⧸ I) := lefschetz * a\n              ¬ (Set.InjOn multiply (gradedPiece degree) ∨\n                Set.SurjOn multiply (gradedPiece degree) (gradedPiece (degree + 1)))\n          IsArtinianRing (R ⧸ I) ∧\n            (4 ≤ n → (failsWeakLefschetz ↔ 1 < d)) ∧\n            (n = 3 → d = 3 → failsWeakLefschetz)\n",
+    "state": "preparing",
+    "target_digest": "9f2db27d1ab25626628679be6090677ef27734146a7664c7a63c2a16201d722f"
+  },
+  "target_id": "proposition"
+}
