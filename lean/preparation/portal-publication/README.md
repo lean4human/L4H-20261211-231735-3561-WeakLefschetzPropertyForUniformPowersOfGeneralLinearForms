@@ -43,7 +43,7 @@ Location: Conjecture Six dot Six of Migliore, Miró-Roig and Nagel, reproduced a
 
 Migliore, Miró-Roig and Nagel proposed the conjecture. Miró-Roig and Tran recorded previously established cases and proved further ranges. The introduction credits the work of Di Gennaro, Ilardi and Vallès and the subsequent proof by Ilardi and Vallès for the seven-variable cubic case. It also credits Miró-Roig for the quadratic case and Nagel and Trok for a range of sufficiently many variables and sufficiently high powers.
 
-Previous manuscript commit: `44c3909769b84f4fa15053c951cad74a0ee3c0df`
+Previous manuscript commit: `15ee1e49cb5a974fc6476b21bb8dcaf7eea32c56`
 
 ## 中文题面
 

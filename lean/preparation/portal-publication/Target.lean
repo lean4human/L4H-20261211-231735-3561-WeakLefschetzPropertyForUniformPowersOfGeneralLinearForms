@@ -8,7 +8,7 @@ def wishpool_target_prop : Prop :=
     let R := MvPolynomial Variables K
     let linearForm (coefficients : Variables → K) : R :=
       Finset.sum Finset.univ
-        (fun i : Variables => MvPolynomial.C (coefficients i) * MvPolynomial.X (R := K) i)
+        (fun i : Variables => (MvPolynomial.C (coefficients i) : R) * MvPolynomial.X (R := K) i)
     ∃ openCondition : MvPolynomial (Generators × Variables) K,
       openCondition ≠ 0 ∧
         ∀ coefficients : Generators → Variables → K,
